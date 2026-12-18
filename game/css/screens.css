@@ -1,0 +1,110 @@
+/* screens.css — title, win and loss overlays, the how-to-play panel,
+   drifting title motes and the win-screen ember confetti. */
+.overlay {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse 80% 70% at 50% 42%,
+    rgba(36, 22, 66, 0.88), rgba(8, 4, 18, 0.96) 78%);
+  backdrop-filter: blur(2px);
+}
+.overlay.hidden { display: none; }
+.title-card {
+  position: relative; z-index: 2; text-align: center; max-width: 860px;
+  padding: 34px 52px 28px; border-radius: 22px;
+  background: linear-gradient(180deg, rgba(42, 28, 78, 0.92), rgba(22, 14, 44, 0.95));
+  border: 2.5px solid #ffc93c;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8), inset 0 0 60px rgba(255,201,60,0.07);
+  animation: title-rise 0.7s cubic-bezier(0.2, 1.2, 0.35, 1);
+}
+@keyframes title-rise {
+  from { opacity: 0; transform: translateY(36px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.title-suits { font-size: 34px; letter-spacing: 22px; margin-bottom: 2px; }
+.ts.ember, .cyc.ember { color: #ff7a2f; }
+.ts.thorn, .cyc.thorn { color: #3ecf6e; }
+.ts.gilt, .cyc.gilt { color: #ffc93c; }
+.ts.tide, .cyc.tide { color: #35b6ff; }
+.title-card h1 {
+  font-size: 74px; font-weight: 900; letter-spacing: 5px; line-height: 1.02;
+  background: linear-gradient(92deg, #ff7a2f 8%, #ffc93c 38%, #fff3d6 52%, #35b6ff 88%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(0,0,0,0.65));
+}
+.title-card h1 .amp { font-size: 54px; }
+.tagline { font-size: 19px; line-height: 1.5; color: #e8dcff; margin: 10px 0 18px; }
+.how-to {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; text-align: left;
+  margin-bottom: 16px;
+}
+.how-to div {
+  background: rgba(255,255,255,0.06); border: 1.5px solid #6b559e;
+  border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.5; color: #d9cdf5;
+}
+.how-to b:first-child { color: #ffc93c; letter-spacing: 1px; }
+.cycle-line { font-size: 17px; font-weight: 700; color: #b9a8dd; margin-bottom: 22px; }
+.cyc { font-weight: 900; letter-spacing: 1px; }
+.title-buttons { display: flex; gap: 14px; justify-content: center; align-items: center; }
+#start-button, #again-button {
+  font: inherit; font-size: 25px; font-weight: 900; letter-spacing: 2px;
+  color: #2a1503; cursor: pointer; padding: 16px 42px; border-radius: 16px;
+  border: 3px solid #ffe9b0;
+  background: linear-gradient(180deg, #ffd76a, #ff7a2f);
+  box-shadow: 0 12px 34px rgba(255,122,47,0.5), inset 0 2px 0 rgba(255,255,255,0.6);
+  transition: transform 0.12s ease, filter 0.12s ease;
+  animation: start-glow 1.4s ease-in-out infinite alternate;
+}
+@keyframes start-glow {
+  from { box-shadow: 0 12px 28px rgba(255,122,47,0.4); }
+  to { box-shadow: 0 12px 44px rgba(255,160,60,0.75); }
+}
+#start-button:hover, #again-button:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
+#demo-button {
+  font: inherit; font-size: 16px; font-weight: 800; color: #cbb8f5; cursor: pointer;
+  padding: 14px 20px; border-radius: 16px; border: 2px solid #6b559e;
+  background: rgba(36, 21, 64, 0.85);
+}
+#demo-button:hover { color: #fff; border-color: #cbb8f5; }
+.title-controls { margin-top: 14px; color: #8d7bb5; font-size: 14.5px; }
+
+/* Win / loss */
+#end-screen.won .title-card { border-color: #7dff9a; }
+#end-screen.lost { background: radial-gradient(ellipse 80% 70% at 50% 42%,
+  rgba(66, 18, 22, 0.9), rgba(14, 3, 8, 0.97) 78%); }
+#end-screen.lost .title-card { border-color: #ff5a3c; }
+#end-screen.lost h1 {
+  background: linear-gradient(92deg, #ff5a3c, #ffc93c 70%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.end-card h1 { font-size: 62px; }
+#end-stats {
+  display: flex; gap: 12px; justify-content: center; margin: 6px 0 24px;
+}
+#end-stats div {
+  background: rgba(255,255,255,0.06); border: 1.5px solid #6b559e; border-radius: 14px;
+  padding: 12px 18px; min-width: 118px;
+}
+#end-stats b { display: block; font-size: 34px; color: #ffc93c; line-height: 1.1; }
+#end-stats span { font-size: 13.5px; letter-spacing: 1px; color: #cbb8f5; text-transform: uppercase; }
+
+/* Motes and confetti */
+#title-motes, #confetti-box {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.mote {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, #ffe9b0, rgba(255,122,47,0) 70%);
+  animation: mote-drift ease-in-out infinite alternate;
+}
+@keyframes mote-drift {
+  from { transform: translateY(16px); opacity: 0.25; }
+  to { transform: translateY(-42px); opacity: 0.9; }
+}
+.confetti-piece {
+  position: absolute; top: -4%; opacity: 0;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  100% { opacity: 0.9; transform: translate(var(--sway), 112vh) rotate(720deg); }
+}

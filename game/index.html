@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Tide — an open-hand card duel</title>
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="table">
+  <!-- Keeper side -->
+  <header id="keeper-bar">
+    <div id="keeper-portrait" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="58" height="58">
+        <path d="M50 4 L78 30 L72 78 L50 96 L28 78 L22 30 Z" fill="#241a3d" stroke="#ffc93c" stroke-width="3"/>
+        <circle cx="38" cy="44" r="6" fill="#ffc93c"/>
+        <circle cx="62" cy="44" r="6" fill="#ffc93c"/>
+        <path d="M34 70 Q50 60 66 70" fill="none" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 4 L50 22 M30 12 L40 26 M70 12 L60 26" stroke="#ff7a2f" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="keeper-info">
+      <div id="keeper-name">THE HOLLOW KEEPER</div>
+      <div id="keeper-life"></div>
+      <div id="keeper-line"></div>
+    </div>
+    <div id="match-info">
+      <div id="round-label">ROUND 1</div>
+      <div id="score-label">SCORE 0</div>
+      <button id="mute-button" title="Mute (M)">🔊</button>
+    </div>
+  </header>
+
+  <section id="keeper-hand" aria-label="The Keeper's open hand"></section>
+
+  <!-- Centre of the court -->
+  <section id="arena">
+    <div id="intent-banner"></div>
+    <div id="clash-preview"></div>
+    <div id="duel-log" aria-live="polite"></div>
+  </section>
+
+  <!-- Player side -->
+  <section id="player-bar">
+    <div id="player-info">
+      <div id="player-name">YOU · THE EMBER DUELIST</div>
+      <div id="player-life"></div>
+      <div id="energy-row"></div>
+    </div>
+    <div id="action-buttons">
+      <button id="discard-button" title="Burn selected cards and redraw, once a round (D)">BURN &amp; REDRAW</button>
+      <button id="clash-button" title="Play the selected cards (Enter)">⚔ CLASH</button>
+    </div>
+  </section>
+
+  <section id="player-hand" aria-label="Your hand"></section>
+  <footer id="controls-hint">
+    Click cards or press <b>1–6</b> · <b>← →</b> + <b>Space</b> to pick ·
+    <b>Enter</b> to clash · <b>D</b> burn &amp; redraw · <b>M</b> mute
+  </footer>
+</div>
+
+<!-- Title screen -->
+<div id="title-screen" class="overlay">
+  <div id="title-motes"></div>
+  <div class="title-card">
+    <div class="title-suits" aria-hidden="true">
+      <span class="ts ember">▲</span><span class="ts thorn">✿</span>
+      <span class="ts gilt">★</span><span class="ts tide">●</span>
+    </div>
+    <h1>EMBER <span class="amp">&amp;</span> TIDE</h1>
+    <p class="tagline">An open-hand card duel against the Hollow Keeper.<br>
+      He shows you every card he holds. Read him. Counter him. Burn him down.</p>
+    <div class="how-to">
+      <div><b>1 · READ</b> His raised <b>INTENT</b> card strikes after you.
+        Answer with the suit that counters it to deal +3 and halve his strike.</div>
+      <div><b>2 · COMBINE</b> Play 1–3 cards within your energy. Pairs, runs,
+        flushes and rainbows stack. Unspent energy becomes shield.</div>
+      <div><b>3 · ADAPT</b> Each suit blesses you its own way — and if you lean
+        on one suit twice, he learns to resist it.</div>
+    </div>
+    <div class="cycle-line">
+      <span class="cyc ember">▲ EMBER</span> burns
+      <span class="cyc thorn">✿ THORN</span> cracks
+      <span class="cyc gilt">★ GILT</span> dams
+      <span class="cyc tide">● TIDE</span> douses
+      <span class="cyc ember">▲ EMBER</span>
+    </div>
+    <div class="title-buttons">
+      <button id="start-button">⚔ BEGIN THE DUEL</button>
+      <button id="demo-button">Watch a demo round</button>
+    </div>
+    <p class="title-controls">Mouse or keyboard: 1–6 pick cards · Enter clashes · D burns &amp; redraws</p>
+  </div>
+</div>
+
+<!-- Win / loss screen -->
+<div id="end-screen" class="overlay hidden">
+  <div id="confetti-box"></div>
+  <div class="title-card end-card">
+    <h1 id="end-title">THE COURT IS YOURS</h1>
+    <p id="end-subtitle" class="tagline"></p>
+    <div id="end-stats"></div>
+    <div class="title-buttons">
+      <button id="again-button">⚔ DUEL AGAIN</button>
+    </div>
+    <p class="title-controls">or press Enter</p>
+  </div>
+</div>
+
+<div id="vignette-flash"></div>
+<script type="module">
+  import { bootGame } from './js/game-flow.js';
+  bootGame();
+</script>
+</body>
+</html>
